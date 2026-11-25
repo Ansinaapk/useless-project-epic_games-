@@ -2,35 +2,77 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#07051a" />
   <title>Epic Game Portal</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎮</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/theme.css">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="game-background">
-    <div class="pixel-overlay"></div>
-    <div class="container">
-      <header class="game-header">
-        <div class="logo">
-          <i class="fas fa-gamepad"></i>
-          <h1>EPIC GAME PORTAL</h1>
-        </div>
-        <p class="tagline">Unlock your gaming adventure</p>
-      </header>
+  <div class="bg" aria-hidden="true">
+    <div class="bg-glow one"></div><div class="bg-glow two"></div>
+    <div class="bg-stars"></div><div class="bg-grid"></div><div class="bg-scan"></div>
+  </div>
 
-      <main class="game-main" style="text-align:center;">
-        <h2 style="margin-bottom: 2rem;">Welcome, Player!</h2>
-        <a href="games.html" class="game-btn" style="max-width:250px; margin:auto;">
-          <i class="fas fa-play"></i> PLAY GAMES
-        </a>
-      </main>
+  <div class="page">
+    <nav class="nav reveal">
+      <a href="index.html" class="brand"><i class="fas fa-gamepad"></i><span>EPIC GAME PORTAL</span></a>
+      <a href="games.html" class="nav-link">Games <i class="fas fa-arrow-right"></i></a>
+    </nav>
 
-      <footer class="game-footer" style="margin-top:3rem; text-align:center;">
-        <p>© 2025 Epic Game Portal | Made with <i class="fas fa-heart"></i> for gamers</p>
-      </footer>
-    </div>
+    <main class="hero">
+      <div class="floaters" aria-hidden="true">
+        <i class="fas fa-ghost"></i>
+        <i class="fas fa-crosshairs"></i>
+        <i class="fas fa-chess-board"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-bolt"></i>
+      </div>
+
+      <span class="chip reveal" style="--i:1"><span class="dot"></span> 2 games online · free to play</span>
+
+      <h1 class="hero-title reveal" style="--i:2">
+        <span class="line gradient-text">EPIC GAME</span>
+        <span class="line gradient-text">PORTAL</span>
+      </h1>
+
+      <p class="hero-sub reveal" style="--i:3">
+        Two not-so-fun, totally pointless games built to cure your boredom.
+        Luck beats skill here. Good luck.
+      </p>
+
+      <div class="hero-actions reveal" style="--i:4">
+        <a href="games.html" class="btn big"><i class="fas fa-play"></i> PLAY GAMES</a>
+      </div>
+
+      <p class="press-start reveal" style="--i:5">INSERT COIN TO CONTINUE</p>
+    </main>
+
+    <section class="features">
+      <div class="feature panel reveal" style="--i:6">
+        <i class="fas fa-dice"></i>
+        <h3>Random every time</h3>
+        <p>New mazes, wild bullets. No two rounds play the same.</p>
+      </div>
+      <div class="feature panel reveal" style="--i:7">
+        <i class="fas fa-mobile-screen-button"></i>
+        <h3>Play anywhere</h3>
+        <p>Keyboard on desktop, on-screen controls on your phone.</p>
+      </div>
+      <div class="feature panel reveal" style="--i:8">
+        <i class="fas fa-trophy"></i>
+        <h3>Beat your best</h3>
+        <p>Pick a level, chase streaks and set new high scores.</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      © 2025 Epic Game Portal · Made with <i class="fas fa-heart"></i> for gamers
+    </footer>
   </div>
 </body>
 </html>

@@ -1,37 +1,92 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Maze of Random Victory</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧩</text></svg>">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#07051a">
+  <title>Maze of Random Victory</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧩</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="../../assets/theme.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <h1>Maze of Random Victory</h1>
-        <div id="hud">
-            <span id="timer">Time: 30</span>
-            <span id="wins">Wins: 0</span>
-            <span id="streak">Streak: 0</span>
-        </div>
-        
-        <div class="difficulty">
-            <span>Difficulty: </span>
-            <button onclick="setDifficulty('easy')">Easy</button>
-            <button onclick="setDifficulty('medium')" class="active">Medium</button>
-            <button onclick="setDifficulty('hard')">Hard</button>
-        </div>
-        
-        <div class="game-controls">
-            <button onclick="resetGame()">New Maze</button>
-            <button onclick="revealExit()">Reveal Exit</button>
-        </div>
-        
-        <canvas id="mazeCanvas"></canvas>
-        <p id="message"></p>
+  <div class="bg" aria-hidden="true">
+    <div class="bg-glow one"></div><div class="bg-glow two"></div>
+    <div class="bg-stars"></div><div class="bg-scan"></div>
+  </div>
+
+  <div class="game-shell">
+    <div class="game-topbar reveal">
+      <a href="../../games.html" class="back-btn"><i class="fas fa-arrow-left"></i><span>Back</span></a>
+      <h1 class="gradient-text">MAZE OF RANDOM VICTORY</h1>
+      <div class="spacer"></div>
     </div>
-    <script src="script.js"></script>
+
+    <div class="hud reveal" style="--i:1">
+      <div class="stat panel cyan" id="timeStat">
+        <span class="stat-label">Time</span>
+        <span class="stat-value" id="timer">30</span>
+        <div class="time-bar"><span id="timeBar"></span></div>
+      </div>
+      <div class="stat panel lime">
+        <span class="stat-label">Wins</span>
+        <span class="stat-value" id="wins">0</span>
+      </div>
+      <div class="stat panel pink">
+        <span class="stat-label">Streak</span>
+        <span class="stat-value" id="streak">0</span>
+      </div>
+      <div class="stat panel yellow">
+        <span class="stat-label">Best streak</span>
+        <span class="stat-value" id="bestStreak">0</span>
+      </div>
+    </div>
+
+    <div class="controls-row panel reveal" style="--i:2">
+      <div class="seg" role="group" aria-label="Difficulty">
+        <button data-level="easy">Easy</button>
+        <button data-level="medium" class="active">Medium</button>
+        <button data-level="hard">Hard</button>
+      </div>
+      <button class="btn ghost" id="newBtn"><i class="fas fa-rotate"></i> New</button>
+      <button class="btn ghost" id="revealBtn"><i class="fas fa-eye"></i> Reveal</button>
+      <button class="btn ghost" id="pauseBtn"><i class="fas fa-pause"></i> <span>Pause</span></button>
+    </div>
+
+    <div class="stage maze-stage reveal" id="stage" style="--i:3">
+      <canvas id="mazeCanvas" width="600" height="600" aria-label="Maze"></canvas>
+
+      <div class="overlay" id="pauseOverlay">
+        <div class="overlay-title gradient-text">PAUSED</div>
+        <p class="overlay-text">The maze is hidden while paused. No peeking!</p>
+        <button class="btn cyan" id="resumeBtn"><i class="fas fa-play"></i> RESUME</button>
+      </div>
+
+      <div class="toast" id="toast"></div>
+    </div>
+
+    <!-- On-screen D-pad (touch screens) -->
+    <div class="touch-controls dpad-wrap">
+      <div class="dpad">
+        <button class="pad-btn up" data-dir="up" aria-label="Up"><i class="fas fa-caret-up"></i></button>
+        <button class="pad-btn left" data-dir="left" aria-label="Left"><i class="fas fa-caret-left"></i></button>
+        <span class="dpad-center"></span>
+        <button class="pad-btn right" data-dir="right" aria-label="Right"><i class="fas fa-caret-right"></i></button>
+        <button class="pad-btn down" data-dir="down" aria-label="Down"><i class="fas fa-caret-down"></i></button>
+      </div>
+    </div>
+
+    <p class="help reveal" style="--i:4">
+      <span class="key-only">Move with <kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> · Pause with <kbd>P</kbd></span>
+      <span class="touch-only">Swipe on the maze or use the D-pad to move</span>
+      <br>The exit glows in the last 5 seconds.
+    </p>
+  </div>
+
+  <script src="../../assets/fx.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>

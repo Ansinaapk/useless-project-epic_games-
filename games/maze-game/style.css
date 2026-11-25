@@ -1,120 +1,37 @@
-body {
-    font-family: 'Press Start 2P', cursive;
-    background: #1a1a2e;
-    color: #e6e6e6;
-    text-align: center;
-    padding: 20px;
-    background-image: radial-gradient(circle, #16213e 0%, #1a1a2e 100%);
+/* Maze game — page-specific styles. Shared look is in assets/theme.css */
+
+.maze-stage {
+  width: min(100%, 560px);
 }
 
-h1 {
-    color: #4cc9f0;
-    text-shadow: 0 0 10px rgba(76, 201, 240, 0.5);
-    margin-bottom: 20px;
+/* On short screens, keep the whole maze visible */
+@media (max-height: 820px) and (min-width: 601px) {
+  .maze-stage { width: min(100%, 62vh); }
 }
 
-#hud {
-    background: rgba(0, 0, 0, 0.5);
-    padding: 15px;
-    border-radius: 10px;
-    max-width: 600px;
-    margin: 0 auto 20px;
-    display: flex;
-    justify-content: space-around;
-    box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+/* On phones, size the maze so the maze AND the D-pad fit on screen without scrolling */
+@media (pointer: coarse) and (max-width: 600px) {
+  .maze-stage { width: min(100%, max(240px, calc(100dvh - 450px))); }
+  .dpad { grid-template-columns: repeat(3, 58px); grid-template-rows: repeat(3, 58px); gap: 6px; }
+  .help { font-size: 0.8rem; }
 }
 
-.difficulty, .game-controls {
-    margin: 15px auto;
-    padding: 10px;
-    background: rgba(0, 0, 0, 0.3);
-    border-radius: 8px;
-    max-width: 600px;
-}
+/* D-pad */
+.dpad-wrap { justify-content: center; padding-top: 4px; }
 
-button {
-    background: linear-gradient(145deg, #4cc9f0, #4361ee);
-    color: white;
-    border: none;
-    padding: 8px 15px;
-    margin: 0 5px;
-    border-radius: 5px;
-    cursor: pointer;
-    font-family: inherit;
-    transition: all 0.3s;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+.dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 66px);
+  grid-template-rows: repeat(3, 66px);
+  gap: 8px;
 }
+.dpad .up    { grid-column: 2; grid-row: 1; }
+.dpad .left  { grid-column: 1; grid-row: 2; }
+.dpad-center { grid-column: 2; grid-row: 2; border-radius: 50%; background: rgba(255,255,255,0.03); border: 1px dashed var(--line); }
+.dpad .right { grid-column: 3; grid-row: 2; }
+.dpad .down  { grid-column: 2; grid-row: 3; }
+.dpad .pad-btn { font-size: 1.8rem; }
 
-button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
-    background: linear-gradient(145deg, #4361ee, #4cc9f0);
-}
-
-button:active {
-    transform: translateY(0);
-}
-
-button.active {
-    background: linear-gradient(145deg, #f72585, #b5179e);
-    box-shadow: 0 0 10px rgba(247, 37, 133, 0.5);
-}
-
-#mazeCanvas {
-    border: 4px solid #4cc9f0;
-    border-radius: 8px;
-    box-shadow: 0 0 20px rgba(76, 201, 240, 0.3);
-    margin: 10px auto;
-    display: block;
-    background: #111;
-}
-#streak {
-    color: #f72585;
-    text-shadow: 0 0 5px rgba(247, 37, 133, 0.5);
-}
-
-.streak-active {
-    animation: pulse 0.5s infinite;
-}
-#message {
-    min-height: 24px;
-    margin: 15px 0;
-    font-size: 18px;
-    color: #f72585;
-    text-shadow: 0 0 5px rgba(247, 37, 133, 0.5);
-}
-
-#timer.low-time {
-    color: red;
-    animation: pulse 0.5s infinite alternate;
-}
-
-.win-animation {
-    animation: pulse 0.5s 3;
-}
-
-@keyframes pulse {
-    from { opacity: 1; }
-    to { opacity: 0.5; }
-}
-
-@media (max-width: 650px) {
-    body {
-        padding: 10px;
-    }
-    
-    h1 {
-        font-size: 24px;
-    }
-    
-    button {
-        padding: 6px 10px;
-        margin: 2px;
-        font-size: 12px;
-    }
-    
-    #mazeCanvas {
-        width: 95%;
-        height: auto;
-    }
+@media (max-width: 380px) {
+  .dpad { grid-template-columns: repeat(3, 58px); grid-template-rows: repeat(3, 58px); }
 }

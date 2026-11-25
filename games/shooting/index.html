@@ -1,18 +1,105 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#07051a">
   <title>0% Accuracy Shooter</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎯</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="../../assets/theme.css">
   <link rel="stylesheet" href="style.css">
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 </head>
 <body>
-  <h1>🎯 0% Accuracy Shooter</h1>
-  <div id="hud">
-    <span id="timer">Time: 30</span>
-    <span id="score">Survived: 0s</span>
+  <div class="bg" aria-hidden="true">
+    <div class="bg-glow one"></div><div class="bg-glow two"></div>
+    <div class="bg-stars"></div><div class="bg-scan"></div>
   </div>
-  <canvas id="gameCanvas" width="800" height="500"></canvas>
-  <p>Move with arrow keys | Shoot with SPACE</p>
+
+  <div class="game-shell">
+    <div class="game-topbar reveal">
+      <a href="../../games.html" class="back-btn"><i class="fas fa-arrow-left"></i><span>Back</span></a>
+      <h1 class="gradient-text">0% ACCURACY SHOOTER</h1>
+      <div class="spacer"></div>
+    </div>
+
+    <div class="hud reveal" style="--i:1">
+      <div class="stat panel cyan" id="timeStat">
+        <span class="stat-label">Time</span>
+        <span class="stat-value" id="timer">30</span>
+        <div class="time-bar"><span id="timeBar"></span></div>
+      </div>
+      <div class="stat panel red">
+        <span class="stat-label">Lives</span>
+        <span class="stat-value" id="lives"></span>
+      </div>
+      <div class="stat panel lime">
+        <span class="stat-label">Score</span>
+        <span class="stat-value" id="score">0</span>
+      </div>
+      <div class="stat panel yellow">
+        <span class="stat-label">Best</span>
+        <span class="stat-value" id="best">0</span>
+      </div>
+    </div>
+
+    <div class="controls-row panel reveal" style="--i:2">
+      <div class="seg" role="group" aria-label="Level">
+        <button data-level="easy">Easy</button>
+        <button data-level="medium" class="active">Medium</button>
+        <button data-level="hard">Hard</button>
+      </div>
+      <button class="btn ghost" id="pauseBtn"><i class="fas fa-pause"></i> <span>Pause</span></button>
+    </div>
+
+    <div class="stage reveal" id="stage" style="--i:3">
+      <canvas id="gameCanvas" width="800" height="500" aria-label="Shooter game"></canvas>
+
+      <div class="overlay show" id="startOverlay">
+        <div class="overlay-title gradient-text">READY?</div>
+        <p class="overlay-text">Stop the blocks crossing the <b style="color:var(--red)">red line</b>.<br>Your shots go… wherever they want.</p>
+        <button class="btn big" id="startBtn"><i class="fas fa-play"></i> START</button>
+        <p class="overlay-text key-hint">or press <kbd>Space</kbd></p>
+      </div>
+
+      <div class="overlay" id="pauseOverlay">
+        <div class="overlay-title gradient-text">PAUSED</div>
+        <p class="overlay-text">Take a breather.</p>
+        <button class="btn cyan" id="resumeBtn"><i class="fas fa-play"></i> RESUME</button>
+      </div>
+
+      <div class="overlay" id="endOverlay">
+        <div class="overlay-title" id="endTitle">GAME OVER</div>
+        <div class="overlay-stats">
+          <div>Hits<b id="endHits">0</b></div>
+          <div>Score<b id="endScore">0</b></div>
+          <div>Time<b id="endTime">0s</b></div>
+        </div>
+        <span class="badge" id="newBest">NEW BEST!</span>
+        <p class="overlay-text" id="endNote"></p>
+        <button class="btn big" id="againBtn"><i class="fas fa-rotate-right"></i> PLAY AGAIN</button>
+      </div>
+    </div>
+
+    <!-- On-screen controls (touch screens) -->
+    <div class="touch-controls shooter-pad">
+      <div class="move-btns">
+        <button class="pad-btn" id="leftBtn" aria-label="Move left"><i class="fas fa-caret-left"></i></button>
+        <button class="pad-btn" id="rightBtn" aria-label="Move right"><i class="fas fa-caret-right"></i></button>
+      </div>
+      <button class="pad-btn fire" id="fireBtn" aria-label="Fire">FIRE</button>
+    </div>
+
+    <p class="help reveal" style="--i:4">
+      <span class="key-only">Move <kbd>←</kbd><kbd>→</kbd> · Shoot <kbd>Space</kbd> · Pause <kbd>P</kbd></span>
+      <span class="touch-only">Hold ◀ ▶ to move · Hold FIRE to keep shooting</span>
+      <br>Points for every block you hit. Harder levels pay more.
+    </p>
+  </div>
+
+  <script src="../../assets/fx.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
