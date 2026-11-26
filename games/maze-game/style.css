@@ -16,6 +16,26 @@
   .help { font-size: 0.8rem; }
 }
 
+/* Phones: the square maze is too short for the start / help screens, so while one is
+   showing it takes up its natural height and the maze stretches behind it */
+@media (max-width: 600px) {
+  .maze-stage:has(#startOverlay.show) canvas,
+  .maze-stage:has(#helpOverlay.show) canvas {
+    position: absolute;
+    inset: 6px;
+    width: calc(100% - 12px);
+    height: calc(100% - 12px);
+    object-fit: cover;
+  }
+  .maze-stage #startOverlay.show,
+  .maze-stage #helpOverlay.show {
+    position: relative;
+    inset: auto;
+    aspect-ratio: 1 / 1;      /* at least square, and taller if the text needs it */
+    overflow: visible;
+  }
+}
+
 /* D-pad */
 .dpad-wrap { justify-content: center; padding-top: 4px; }
 

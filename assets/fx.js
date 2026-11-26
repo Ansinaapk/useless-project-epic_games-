@@ -37,6 +37,45 @@ function holdButton(btn, onDown, onUp) {
   btn.addEventListener("contextmenu", (e) => e.preventDefault());
 }
 
+// "How to play" screen opened from the ? button. It reuses the rules box from the
+// start screen, and pauses the game while it's open (resuming when it closes).
+//   isActive / isPaused / setPaused: hooks into the game's own state
+function setupHelp({ isActive, isPaused, setPaused }) {
+  const btn = document.getElementById("helpBtn");
+  const overlay = document.getElementById("helpOverlay");
+  const pauseOverlay = document.getElementById("pauseOverlay");
+  const rules = document.querySelector("#startOverlay .howto");
+  overlay.querySelector(".howto-slot").replaceWith(rules.cloneNode(true));
+
+  let pausedByHelp = false;
+  const isOpen = () => overlay.classList.contains("show");
+
+  function open() {
+    overlay.classList.add("show");
+    btn.classList.add("is-active");
+    if (isActive() && !isPaused()) {
+      setPaused(true);
+      pausedByHelp = true;
+    }
+    pauseOverlay.classList.remove("show");   // help screen replaces the pause screen
+  }
+
+  function close() {
+    overlay.classList.remove("show");
+    btn.classList.remove("is-active");
+    if (pausedByHelp) {
+      pausedByHelp = false;
+      setPaused(false);
+    } else if (isActive() && isPaused()) {
+      pauseOverlay.classList.add("show");
+    }
+  }
+
+  btn.addEventListener("click", () => { isOpen() ? close() : open(); btn.blur(); });
+  overlay.querySelector(".help-close").addEventListener("click", close);
+  return { isOpen, open, close };
+}
+
 // Shake an element briefly (used when you lose a life / run out of time).
 function shake(el) {
   el.classList.remove("shake");

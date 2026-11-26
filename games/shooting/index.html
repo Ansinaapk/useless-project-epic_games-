@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-  <link rel="stylesheet" href="../../assets/theme.css">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../../assets/theme.css?v=4">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <div class="bg" aria-hidden="true">
@@ -52,16 +52,29 @@
         <button data-level="hard">Hard</button>
       </div>
       <button class="btn ghost" id="pauseBtn"><i class="fas fa-pause"></i> <span>Pause</span></button>
+      <button class="btn ghost icon-only" id="helpBtn" aria-label="How to play" title="How to play"><i class="fas fa-question"></i></button>
     </div>
 
     <div class="stage reveal" id="stage" style="--i:3">
       <canvas id="gameCanvas" width="800" height="500" aria-label="Shooter game"></canvas>
 
       <div class="overlay show" id="startOverlay">
-        <div class="overlay-title gradient-text">READY?</div>
-        <p class="overlay-text">Stop the blocks crossing the <b style="color:var(--red)">red line</b>.<br>Your shots go… wherever they want.</p>
-        <button class="btn big" id="startBtn"><i class="fas fa-play"></i> START</button>
+        <p class="zone-label">THE POINTLESS ARCADE</p>
+        <div class="overlay-title gradient-text">0% ACCURACY SHOOTER</div>
+        <p class="overlay-text">Stop the falling blocks crossing the red line. Your shots fly wherever they like.</p>
+        <button class="btn big" id="startBtn"><i class="fas fa-play"></i> PRESS START</button>
         <p class="overlay-text key-hint">or press <kbd>Space</kbd></p>
+        <div class="howto">
+          <div class="howto-head">
+            <p>HOW TO PLAY</p>
+            <ul class="chips" aria-label="Controls"><li>← → + Space</li><li>Touch pad</li></ul>
+          </div>
+          <ol>
+            <li><span>Move left and right and shoot at the falling blocks.</span></li>
+            <li><span>Every bullet flies off in a random direction. Fire a lot and hope.</span></li>
+            <li><span><b class="no">Don't</b> let blocks cross the red line. Each one costs a life. Survive 30 seconds for a bonus.</span></li>
+          </ol>
+        </div>
       </div>
 
       <div class="overlay" id="pauseOverlay">
@@ -81,6 +94,12 @@
         <p class="overlay-text" id="endNote"></p>
         <button class="btn big" id="againBtn"><i class="fas fa-rotate-right"></i> PLAY AGAIN</button>
       </div>
+
+      <div class="overlay" id="helpOverlay">
+        <div class="overlay-title gradient-text">HOW TO PLAY</div>
+        <div class="howto-slot"></div>
+        <button class="btn cyan help-close"><i class="fas fa-check"></i> GOT IT</button>
+      </div>
     </div>
 
     <!-- On-screen controls (touch screens) -->
@@ -99,7 +118,7 @@
     </p>
   </div>
 
-  <script src="../../assets/fx.js"></script>
-  <script src="script.js"></script>
+  <script src="../../assets/fx.js?v=2"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>

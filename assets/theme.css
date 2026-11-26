@@ -363,7 +363,65 @@ a { color: inherit; }
   visibility: hidden;
   transition: opacity 0.3s, visibility 0.3s;
 }
+.overlay { overflow-y: auto; justify-content: safe center; }
 .overlay.show { opacity: 1; visibility: visible; }
+
+/* How-to-play box (start screen and the ? help screen) */
+.zone-label {
+  font-family: var(--font-display);
+  font-size: 0.55rem;
+  letter-spacing: 2px;
+  color: var(--pink);
+}
+.howto {
+  width: min(100%, 460px);
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+}
+.howto-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.howto-head p { font-family: var(--font-display); font-size: 0.55rem; letter-spacing: 1px; color: var(--text); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; }
+.chips li {
+  font-size: 0.72rem;
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: rgba(0, 0, 0, 0.25);
+  color: var(--muted);
+}
+.howto ol { list-style: none; counter-reset: step; display: flex; flex-direction: column; gap: 8px; }
+.howto ol li {
+  counter-increment: step;
+  display: flex;
+  gap: 10px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.howto ol li::before {
+  content: counter(step);
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  margin-top: 4px;
+  color: var(--cyan);
+}
+#helpOverlay .howto-head { justify-content: flex-end; }
+#helpOverlay .howto-head p { display: none; }   /* the screen already has a HOW TO PLAY title */
+.howto b { color: var(--text); font-weight: 600; }
+.howto .no { color: var(--red); }
+
+.btn.icon-only { padding: 0.8em 0.95em; }
 .overlay.show > * { animation: pop-in 0.45s var(--ease-spring) both; }
 .overlay.show > *:nth-child(2) { animation-delay: 0.06s; }
 .overlay.show > *:nth-child(3) { animation-delay: 0.12s; }
@@ -514,6 +572,12 @@ body.is-touch .help .touch-only { display: inline; }
   .time-bar { margin-top: 5px; }
   .controls-row { padding: 8px; gap: 8px; }
   .btn { font-size: 0.58rem; padding: 0.85em 1.1em; }
+  .overlay { gap: 10px; padding: 14px 12px; }
+  .overlay-text { font-size: 0.85rem; line-height: 1.45; }
+  .howto { padding: 10px 12px; }
+  .howto-head { margin-bottom: 8px; }
+  .howto ol { gap: 6px; }
+  .howto ol li { font-size: 0.8rem; line-height: 1.4; }
 }
 
 /* Respect users who prefer less motion */

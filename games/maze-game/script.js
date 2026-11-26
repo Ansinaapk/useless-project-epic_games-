@@ -41,6 +41,7 @@ let gameOver = false;
 let difficulty = "medium";
 let showExit = false;
 let paused = false;
+let started = false;               // false until PRESS START
 let particles = [];
 let mazeLayer = document.createElement("canvas"); // pre-drawn walls (faster)
 
@@ -164,7 +165,7 @@ function draw(time) {
   });
 
   // Exit (pulsing) — only when revealed or in the last 5 seconds
-  if (showExit || timer <= 5 || gameOver) {
+  if (started && (showExit || timer <= 5 || gameOver)) {
     const cx = exit.x * cellSize + cellSize / 2;
     const cy = exit.y * cellSize + cellSize / 2;
     const pulse = 0.75 + Math.sin(time / 180) * 0.25;
@@ -277,12 +278,20 @@ function resetGame() {
   countdown = setInterval(updateTimer, 1000);
 }
 
+function startGame() {
+  if (help.isOpen()) return;
+  started = true;
+  startOverlay.classList.remove("show");
+  resetGame();
+}
+
 function setDifficulty(level) {
   difficulty = level;
   document.querySelectorAll(".seg button").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.level === level);
   });
-  resetGame();
+  if (started) resetGame();
+  else createMaze();       // before the first round, just swap the maze
 }
 
 function revealExit() {
@@ -296,6 +305,7 @@ function revealExit() {
 }
 
 function togglePause() {
+  if (help.isOpen()) { help.close(); return; }
   if (gameOver) return;
   setPaused(!paused);
 }
@@ -340,6 +350,16 @@ const KEY_DIRS = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRig
 
 // Keyboard
 document.addEventListener("keydown", (e) => {
+  if (e.code === "Space") e.preventDefault();
+  // While the How to play screen is open, P / Esc / Space / Enter just close it
+  if (help.isOpen()) {
+    if (["p", "P", "Escape", "Enter"].includes(e.key) || e.code === "Space") help.close();
+    return;
+  }
+  if (!started && !e.repeat && (e.code === "Space" || e.key === "Enter")) {
+    startGame();
+    return;
+  }
   if (e.key === "p" || e.key === "P" || e.key === "Escape") {
     togglePause();
     return;
@@ -355,7 +375,12 @@ document.addEventListener("keydown", (e) => {
 document.querySelectorAll(".seg button").forEach((btn) => {
   btn.addEventListener("click", () => { setDifficulty(btn.dataset.level); btn.blur(); });
 });
-document.getElementById("newBtn").addEventListener("click", (e) => { resetGame(); e.currentTarget.blur(); });
+document.getElementById("newBtn").addEventListener("click", (e) => {
+  if (started) resetGame();
+  else startGame();
+  e.currentTarget.blur();
+});
+document.getElementById("startBtn").addEventListener("click", startGame);
 revealBtn.addEventListener("click", () => { revealExit(); revealBtn.blur(); });
 pauseBtn.addEventListener("click", () => { togglePause(); pauseBtn.blur(); });
 document.getElementById("resumeBtn").addEventListener("click", () => setPaused(false));
@@ -396,5 +421,16 @@ document.addEventListener("visibilitychange", () => {
 });
 
 // ---------- Start ----------
-resetGame();
+const startOverlay = document.getElementById("startOverlay");
+const help = setupHelp({
+  isActive: () => started && !gameOver,
+  isPaused: () => paused,
+  setPaused
+});
+
+// Build the first maze behind the start screen; the clock starts on PRESS START
+visited = new Set(["0,0"]);
+createMaze();
+gameOver = true;           // blocks moving until the round starts
+updateHUD();
 requestAnimationFrame(draw);

@@ -16,7 +16,6 @@
   -webkit-user-select: none;
 }
 .arena .overlay { inset: 0; z-index: 5; }
-.arena .overlay small { display: block; margin-top: 8px; font-size: 0.85em; opacity: 0.9; }
 
 /* On short desktop screens, keep the whole arena visible */
 @media (max-height: 760px) and (min-width: 601px) {
@@ -24,7 +23,7 @@
 }
 /* Phones: a taller arena gives the button more room to run */
 @media (max-width: 600px) {
-  .arena { aspect-ratio: 4 / 5; }
+  .arena { aspect-ratio: 3 / 4; }
 }
 
 /* The real button */
@@ -78,7 +77,7 @@
 }
 .decoy span { pointer-events: none; }
 
-/* Floating "+1" / "NOPE" texts */
+/* Floating "+1" / "FAKE!" / "COMBO LOST" texts */
 .float-text {
   position: absolute;
   pointer-events: none;

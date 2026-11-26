@@ -5,6 +5,17 @@
   #stage { width: min(100%, 120vh); }
 }
 
+/* Phones: the wide playfield is too short for the start / help / results screens,
+   so it grows taller while one of them is showing */
+@media (max-width: 600px) {
+  #stage:has(#startOverlay.show) canvas,
+  #stage:has(#helpOverlay.show) canvas,
+  #stage:has(#endOverlay.show) canvas {
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+  }
+}
+
 #endTitle.win { color: var(--lime); text-shadow: 0 0 20px var(--lime); }
 #endTitle.lose { color: var(--red); text-shadow: 0 0 20px var(--red); }
 #newBest { display: none; }

@@ -18,12 +18,11 @@ const MAX_COMBO = 5;
 //   drift:       how fast the button wanders on its own
 //   flee:        mouse only — how far away it notices you, and how hard it runs
 //   decoys:      number of fake buttons
-//   nopeChance:  chance a perfectly good click just doesn't count
 //   dontEvery:   [min, max] ms between "DON'T" moments; dontFor: how long they last
 const LEVELS = {
-  easy:   { startSize: 120, minSize: 70, shrink: 0.95, drift: 0.5, flee: null,                   decoys: 1, nopeChance: 0.08, dontEvery: [7000, 10000], dontFor: 1400 },
-  medium: { startSize: 110, minSize: 54, shrink: 0.93, drift: 1.1, flee: { radius: 80, push: 7 }, decoys: 2, nopeChance: 0.12, dontEvery: [5000, 8000],  dontFor: 1500 },
-  hard:   { startSize: 100, minSize: 40, shrink: 0.91, drift: 1.8, flee: { radius: 120, push: 11 }, decoys: 4, nopeChance: 0.15, dontEvery: [3500, 6000], dontFor: 1700 }
+  easy:   { startSize: 120, minSize: 70, shrink: 0.95, drift: 0.5, flee: null,                   decoys: 1, dontEvery: [7000, 10000], dontFor: 1400 },
+  medium: { startSize: 110, minSize: 54, shrink: 0.93, drift: 1.1, flee: { radius: 80, push: 7 }, decoys: 2, dontEvery: [5000, 8000],  dontFor: 1500 },
+  hard:   { startSize: 100, minSize: 40, shrink: 0.91, drift: 1.8, flee: { radius: 120, push: 11 }, decoys: 4, dontEvery: [3500, 6000], dontFor: 1700 }
 };
 const PENALTY_FAKE = 2;
 const PENALTY_DONT = 3;
@@ -38,7 +37,6 @@ let target = null;               // { el, x, y, size, vx, vy, danger }
 let decoys = [];
 let score = 0;
 let clicks = 0;                  // hits that counted
-let nopes = 0;                   // hits that didn't count (for no reason)
 let fooled = 0;                  // fakes and DON'T clicks
 let combo = 1;
 let lastHitAt = 0;
@@ -189,14 +187,6 @@ function onTargetHit(e) {
     return;
   }
 
-  // Sometimes a click just doesn't count. That's the point.
-  if (Math.random() < level.nopeChance) {
-    nopes++;
-    floatText(p.x, p.y, pick(["NOPE", "NAH", "MISSED? NO.", "DIDN'T COUNT"]), "meh");
-    teleportTarget();
-    return;
-  }
-
   const now = performance.now();
   combo = now - lastHitAt < COMBO_WINDOW ? Math.min(combo + 1, MAX_COMBO) : 1;
   lastHitAt = now;
@@ -289,7 +279,6 @@ function startGame() {
   arena.querySelectorAll(".target, .decoy, .float-text, .ripple").forEach((el) => el.remove());
   score = 0;
   clicks = 0;
-  nopes = 0;
   fooled = 0;
   combo = 1;
   lastHitAt = 0;
@@ -324,11 +313,9 @@ function endGame() {
 
   document.getElementById("endScore").textContent = score;
   document.getElementById("endClicks").textContent = clicks;
-  document.getElementById("endNopes").textContent = nopes;
   document.getElementById("endFooled").textContent = fooled;
   document.getElementById("newBest").classList.toggle("show", newBest);
-  document.getElementById("endNote").textContent =
-    nopes > 0 ? `${nopes} of your clicks didn't count. No reason. Pointless, right?` : `Best on ${difficulty}: ${best}`;
+  document.getElementById("endNote").textContent = `Best on ${difficulty}: ${best}`;
   endOverlay.classList.add("show");
 }
 
@@ -337,6 +324,7 @@ function canRestart() {
 }
 
 function togglePause() {
+  if (help.isOpen()) { help.close(); return; }
   if (!gameActive) return;
   setPaused(!paused);
 }
@@ -435,6 +423,11 @@ function loop(now) {
 
 document.addEventListener("keydown", (e) => {
   if (e.code === "Space") e.preventDefault();
+  // While the How to play screen is open, P / Esc / Space / Enter just close it
+  if (help.isOpen()) {
+    if (["p", "P", "Escape", "Enter"].includes(e.key) || e.code === "Space") help.close();
+    return;
+  }
   if (e.key === "p" || e.key === "P" || e.key === "Escape") {
     togglePause();
     return;
@@ -466,5 +459,11 @@ document.addEventListener("visibilitychange", () => {
 });
 
 // ---------- Start ----------
+const help = setupHelp({
+  isActive: () => gameActive,
+  isPaused: () => paused,
+  setPaused
+});
+
 updateHUD();
 requestAnimationFrame(loop);

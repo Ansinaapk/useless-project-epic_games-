@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-  <link rel="stylesheet" href="../../assets/theme.css">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../../assets/theme.css?v=4">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <div class="bg" aria-hidden="true">
@@ -54,15 +54,40 @@
       <button class="btn ghost" id="newBtn"><i class="fas fa-rotate"></i> New</button>
       <button class="btn ghost" id="revealBtn"><i class="fas fa-eye"></i> Reveal</button>
       <button class="btn ghost" id="pauseBtn"><i class="fas fa-pause"></i> <span>Pause</span></button>
+      <button class="btn ghost icon-only" id="helpBtn" aria-label="How to play" title="How to play"><i class="fas fa-question"></i></button>
     </div>
 
     <div class="stage maze-stage reveal" id="stage" style="--i:3">
       <canvas id="mazeCanvas" width="600" height="600" aria-label="Maze"></canvas>
 
+      <div class="overlay show" id="startOverlay">
+        <p class="zone-label">THE POINTLESS ARCADE</p>
+        <div class="overlay-title gradient-text">MAZE OF RANDOM VICTORY</div>
+        <p class="overlay-text">Find the hidden exit before the clock runs out. A fresh maze every round, and mostly luck.</p>
+        <button class="btn big cyan" id="startBtn"><i class="fas fa-play"></i> PRESS START</button>
+        <div class="howto">
+          <div class="howto-head">
+            <p>HOW TO PLAY</p>
+            <ul class="chips" aria-label="Controls"><li>Arrow keys</li><li>Swipe</li><li>D-pad</li></ul>
+          </div>
+          <ol>
+            <li><span>Move the dot around the maze. The exit is hidden somewhere.</span></li>
+            <li><span>Stuck? Press Reveal for a two-second peek at the exit.</span></li>
+            <li><span>The exit shows itself in the last five seconds. Reach it before the 30 seconds run out.</span></li>
+          </ol>
+        </div>
+      </div>
+
       <div class="overlay" id="pauseOverlay">
         <div class="overlay-title gradient-text">PAUSED</div>
         <p class="overlay-text">The maze is hidden while paused. No peeking!</p>
         <button class="btn cyan" id="resumeBtn"><i class="fas fa-play"></i> RESUME</button>
+      </div>
+
+      <div class="overlay" id="helpOverlay">
+        <div class="overlay-title gradient-text">HOW TO PLAY</div>
+        <div class="howto-slot"></div>
+        <button class="btn cyan help-close"><i class="fas fa-check"></i> GOT IT</button>
       </div>
 
       <div class="toast" id="toast"></div>
@@ -86,7 +111,7 @@
     </p>
   </div>
 
-  <script src="../../assets/fx.js"></script>
-  <script src="script.js"></script>
+  <script src="../../assets/fx.js?v=2"></script>
+  <script src="script.js?v=2"></script>
 </body>
 </html>

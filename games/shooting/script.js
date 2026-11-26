@@ -57,6 +57,14 @@ const stars = Array.from({ length: 70 }, () => ({
 
 document.addEventListener("keydown", (e) => {
   if (e.key.startsWith("Arrow") || e.code === "Space") e.preventDefault(); // stop page scrolling
+  // While the How to play screen is open, P / Esc / Space / Enter just close it
+  if (help.isOpen()) {
+    if (["p", "P", "Escape", "Enter"].includes(e.key) || e.code === "Space") {
+      help.close();
+      if (e.code === "Space") keysDown.skipNextShot = true;   // don't fire on that key's release
+    }
+    return;
+  }
   if (e.key === "p" || e.key === "P" || e.key === "Escape") {
     togglePause();
     return;
@@ -101,6 +109,7 @@ holdButton(document.getElementById("rightBtn"), () => { keysDown.ArrowRight = tr
 let autoFire;
 holdButton(document.getElementById("fireBtn"),
   () => {
+    if (help.isOpen()) return;
     if (!gameActive) { if (canRestart()) startGame(); return; }
     shootBullet();
     clearInterval(autoFire);
@@ -140,6 +149,7 @@ function shootBullet() {
 // ---------- Pause ----------
 
 function togglePause() {
+  if (help.isOpen()) { help.close(); return; }
   if (!gameActive) return;
   setPaused(!paused);
 }
@@ -492,6 +502,12 @@ function draw(now) {
 }
 
 // ---------- Start ----------
+
+const help = setupHelp({
+  isActive: () => gameActive,
+  isPaused: () => paused,
+  setPaused
+});
 
 updateHUD();
 requestAnimationFrame(loop);

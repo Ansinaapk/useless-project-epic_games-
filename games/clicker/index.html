@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-  <link rel="stylesheet" href="../../assets/theme.css">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../../assets/theme.css?v=4">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <div class="bg" aria-hidden="true">
@@ -52,6 +52,7 @@
         <button data-level="hard">Hard</button>
       </div>
       <button class="btn ghost" id="pauseBtn"><i class="fas fa-pause"></i> <span>Pause</span></button>
+      <button class="btn ghost icon-only" id="helpBtn" aria-label="How to play" title="How to play"><i class="fas fa-question"></i></button>
     </div>
 
     <div class="stage reveal" id="stage" style="--i:3">
@@ -59,11 +60,23 @@
         <!-- the real button and decoys are added here by script.js -->
 
         <div class="overlay show" id="startOverlay">
-          <div class="overlay-title gradient-text">CLICK THE BUTTON</div>
-          <p class="overlay-text">That's it. That's the game.<br>
-            <small>(It runs away. It shrinks. It lies. Fake buttons cost points. And when it says <b style="color:var(--red)">DON'T</b>… don't.)</small></p>
-          <button class="btn big" id="startBtn"><i class="fas fa-play"></i> START</button>
+          <p class="zone-label">THE POINTLESS ARCADE</p>
+          <div class="overlay-title gradient-text">POINTLESS CLICKER</div>
+          <p class="overlay-text">Click the green button as many times as you can in 30 seconds. It doesn't make it easy.</p>
+          <button class="btn big" id="startBtn"><i class="fas fa-play"></i> PRESS START</button>
           <p class="overlay-text key-hint">or press <kbd>Space</kbd></p>
+          <div class="howto">
+            <div class="howto-head">
+              <p>HOW TO PLAY</p>
+              <ul class="chips" aria-label="Controls"><li>Click</li><li>Tap</li></ul>
+            </div>
+            <ol>
+              <li><span>Click the real button. It says CLICK, TAP, YES, OK, ME!, HERE or PRESS.</span></li>
+              <li><span>Fakes look almost the same but have typos or question marks: CL1CK, TAP?, ME?, NO. Each fake costs 2 points.</span></li>
+              <li><span>When the button turns red and says <b class="no">DON'T</b>, don't. That costs 3.</span></li>
+              <li><span>Click again within about a second to build a combo, up to ×5 points a click.</span></li>
+            </ol>
+          </div>
         </div>
 
         <div class="overlay" id="pauseOverlay">
@@ -77,12 +90,17 @@
           <div class="overlay-stats">
             <div>Score<b id="endScore">0</b></div>
             <div>Clicks<b id="endClicks">0</b></div>
-            <div>Nopes<b id="endNopes">0</b></div>
             <div>Fooled<b id="endFooled">0</b></div>
           </div>
           <span class="badge" id="newBest">NEW BEST!</span>
           <p class="overlay-text" id="endNote"></p>
           <button class="btn big" id="againBtn"><i class="fas fa-rotate-right"></i> PLAY AGAIN</button>
+        </div>
+
+        <div class="overlay" id="helpOverlay">
+          <div class="overlay-title gradient-text">HOW TO PLAY</div>
+          <div class="howto-slot"></div>
+          <button class="btn cyan help-close"><i class="fas fa-check"></i> GOT IT</button>
         </div>
       </div>
     </div>
@@ -90,11 +108,10 @@
     <p class="help reveal" style="--i:4">
       <span class="key-only">Click the button. Avoid the fakes · Pause with <kbd>P</kbd></span>
       <span class="touch-only">Tap the button. Avoid the fakes</span>
-      <br>Sometimes clicks just… don't count. That's the point.
     </p>
   </div>
 
-  <script src="../../assets/fx.js"></script>
-  <script src="script.js"></script>
+  <script src="../../assets/fx.js?v=2"></script>
+  <script src="script.js?v=2"></script>
 </body>
 </html>
